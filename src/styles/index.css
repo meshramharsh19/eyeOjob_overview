@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+
+/* ───────────────────────────── Design tokens ───────────────────────────── */
+@theme {
+  --color-brand: #2563eb;
+  --color-electric: #3b82f6;
+  --color-ink: #111827;
+  --color-muted: #64748b;
+  --color-paper: #f5f7fa;
+  --color-card: #ffffff;
+  --color-line: #e5e7eb;
+  --color-night: #0b1220;
+  --color-night-2: #121b2e;
+  --color-success: #16a34a;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe7fe;
+
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-ui: 10px;
+  --radius-frame: 18px;
+
+  --shadow-float: 0 1px 2px rgb(17 24 39 / 0.04), 0 12px 32px -12px rgb(17 24 39 / 0.18);
+  --shadow-frame: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 2px 4px rgb(17 24 39 / 0.04),
+    0 40px 80px -32px rgb(15 35 80 / 0.28);
+  --shadow-chip: 0 1px 2px rgb(17 24 39 / 0.06), 0 6px 16px -8px rgb(17 24 39 / 0.2);
+
+  --ease-film: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─────────────────────────────── Base ─────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+    background: var(--color-paper);
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* ─────────────────────────── Type scale ───────────────────────────
+   A modular scale (~1.25) with fluid display sizes. */
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 1.6rem + 6.4vw, 8.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+@utility text-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+@utility text-headline-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.625rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+@utility text-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+@utility text-lede {
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  line-height: 1.55;
+  letter-spacing: -0.011em;
+}
+
+/* Layout container: 12-col friendly, generous gutters. */
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+}
+
+/* ─────────────────────── Motion first-frame guard ───────────────────────
+   Hero entrance elements are hidden only when JS runs AND motion is allowed;
+   GSAP reveals them. Reduced-motion users always see them immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-hero-enter] {
+    visibility: hidden;
+  }
+}
+
+/* Native <details>-free accordion animation using grid rows. */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-film);
+}
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .accordion-panel {
+    transition: none;
+  }
+}
+
+/* Subtle paper grain-free grid used behind product scenes. */
+.dot-grid {
+  background-image: radial-gradient(rgb(17 24 39 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dot-grid-night {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Hide scrollbars on horizontally scrolling rails (content still scrollable). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Email intelligence: email on the left spanning both rows; intro above the extracted panel. */
+@media (min-width: 1024px) {
+  .ei-grid {
+    grid-template-areas:
+      'email intro'
+      'email panel';
+  }
+}

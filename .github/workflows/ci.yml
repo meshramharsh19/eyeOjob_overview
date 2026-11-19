@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://www.eyeojob.in' }}
+          VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://eyeojob.in' }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://eyeojob.in' }}
+          VITE_LOGIN_PATH: ${{ vars.VITE_LOGIN_PATH || '/login' }}
+          VITE_REGISTER_PATH: ${{ vars.VITE_REGISTER_PATH || '/register' }}
+          VITE_ANALYTICS_PROVIDER: ${{ vars.VITE_ANALYTICS_PROVIDER }}
+          VITE_PLAUSIBLE_DOMAIN: ${{ vars.VITE_PLAUSIBLE_DOMAIN }}
+          VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
