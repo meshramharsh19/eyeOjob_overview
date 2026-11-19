@@ -10,6 +10,3 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .idea
-
-# Local placeholder media (too large for git)
-public/media/videos/
